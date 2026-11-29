@@ -1,8 +1,103 @@
 import { getMetadata } from '../../scripts/aem.js';
+import { readCollection, STORAGE_KEY } from '../../scripts/store.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
+
+function getAnnouncementMessages(block) {
+  const rows = [...block.children];
+  const messages = rows.flatMap((row) => {
+    const columns = [...row.children];
+    if (columns.length > 1) return columns.map((column) => column.textContent.trim());
+
+    const nestedColumns = columns[0] ? [...columns[0].children] : [];
+    if (nestedColumns.length > 1) {
+      return nestedColumns.map((column) => column.textContent.trim());
+    }
+
+    return [row.textContent.trim()];
+  }).filter(Boolean);
+
+  if (messages.length) return messages;
+  const text = block.textContent.trim();
+  return text ? [text] : [];
+}
+
+function createAnnouncementBar(source) {
+  const messages = getAnnouncementMessages(source);
+  if (!messages.length) return null;
+
+  const promoBar = document.createElement('div');
+  promoBar.className = 'header-promo-bar';
+  const promoMessage = document.createElement('span');
+  promoMessage.className = 'header-promo-message';
+  promoMessage.textContent = messages[0];
+  promoBar.append(promoMessage);
+
+  if (messages.length < 2) return promoBar;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let messageIndex = 0;
+  let rotationTimer;
+  let transitionTimer;
+  const stopRotation = () => {
+    window.clearInterval(rotationTimer);
+    rotationTimer = undefined;
+    window.clearTimeout(transitionTimer);
+    transitionTimer = undefined;
+    promoMessage.classList.remove('is-changing');
+  };
+  const startRotation = () => {
+    if (reducedMotion.matches || document.hidden || rotationTimer) return;
+
+    rotationTimer = window.setInterval(() => {
+      promoMessage.classList.add('is-changing');
+      transitionTimer = window.setTimeout(() => {
+        messageIndex = (messageIndex + 1) % messages.length;
+        promoMessage.textContent = messages[messageIndex];
+        promoMessage.classList.remove('is-changing');
+        transitionTimer = undefined;
+      }, 250);
+    }, 4000);
+  };
+
+  promoBar.addEventListener('pointerenter', stopRotation);
+  promoBar.addEventListener('pointerleave', startRotation);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopRotation();
+    else startRotation();
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) stopRotation();
+    else startRotation();
+  });
+  startRotation();
+
+  return promoBar;
+}
+
+function updateCartCount(cartLink, cartCount) {
+  const cartItems = readCollection('cart');
+  if (!Array.isArray(cartItems)) {
+    throw new Error('Cart data must be an array');
+  }
+
+  const count = cartItems.reduce((total, item) => {
+    if (!item || !Number.isInteger(item.quantity) || item.quantity < 1) {
+      throw new Error('Cart contains an invalid item');
+    }
+    return total + item.quantity;
+  }, 0);
+
+  cartCount.textContent = String(count);
+  cartCount.setAttribute('aria-label', `${count} ${count === 1 ? 'item' : 'items'}`);
+  cartCount.hidden = count === 0;
+  const label = count === 0
+    ? 'Cart'
+    : `Cart, ${count} ${count === 1 ? 'item' : 'items'}`;
+  cartLink.setAttribute('aria-label', label);
+}
 
 /**
  * Closes the open nav dropdown (desktop) or the nav menu (mobile) on Escape
@@ -11,17 +106,18 @@ const isDesktop = window.matchMedia('(min-width: 900px)');
 function closeOnEscape(e) {
   if (e.code === 'Escape') {
     const nav = document.getElementById('nav');
+    if (!nav) return;
     const navSections = nav.querySelector('.nav-sections');
     if (!navSections) return;
     const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
+    if (!isDesktop.matches && nav.getAttribute('aria-expanded') === 'true') {
+      // eslint-disable-next-line no-use-before-define
+      toggleMenu(nav, navSections, false);
+      nav.querySelector('.nav-hamburger button').focus();
+    } else if (navSectionExpanded && isDesktop.matches) {
       // eslint-disable-next-line no-use-before-define
       toggleAllNavSections(navSections);
       navSectionExpanded.focus();
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections);
-      nav.querySelector('button').focus();
     }
   }
 }
@@ -32,29 +128,28 @@ function closeOnEscape(e) {
  */
 function closeOnFocusLost(e) {
   const nav = e.currentTarget;
-  if (!nav.contains(e.relatedTarget)) {
-    const navSections = nav.querySelector('.nav-sections');
-    if (!navSections) return;
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleAllNavSections(navSections, false);
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections, false);
-    }
+  if (nav.contains(e.relatedTarget)) return;
+  const navSections = nav.querySelector('.nav-sections');
+  if (!navSections) return;
+  const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
+  if (navSectionExpanded && isDesktop.matches) {
+    // eslint-disable-next-line no-use-before-define
+    toggleAllNavSections(navSections);
+  } else if (!isDesktop.matches && nav.getAttribute('aria-expanded') === 'true') {
+    // eslint-disable-next-line no-use-before-define
+    toggleMenu(nav, navSections, false);
   }
 }
 
 /**
  * Toggles all nav sections
  * @param {Element} sections The container element
- * @param {Boolean|string} expanded Whether the element should be expanded or collapsed
+ * @param {boolean} expanded Whether the element should be expanded or collapsed
  */
 function toggleAllNavSections(sections, expanded = false) {
   if (!sections) return;
   sections.querySelectorAll('.nav-drop > button').forEach((button) => {
-    button.setAttribute('aria-expanded', expanded);
+    button.setAttribute('aria-expanded', String(expanded));
   });
 }
 
@@ -62,28 +157,21 @@ function toggleAllNavSections(sections, expanded = false) {
  * Toggles the entire nav
  * @param {Element} nav The container element
  * @param {Element} navSections The nav sections within the container element
- * @param {*} forceExpanded Optional param to force nav expand behavior when not null
+ * @param {?boolean} forceExpanded Optional target state for the menu
  */
 function toggleMenu(nav, navSections, forceExpanded = null) {
-  const expanded = forceExpanded !== null ? !forceExpanded : nav.getAttribute('aria-expanded') === 'true';
+  const expanded = forceExpanded === null
+    ? nav.getAttribute('aria-expanded') !== 'true'
+    : forceExpanded;
   const button = nav.querySelector('.nav-hamburger button');
-  document.body.style.overflowY = (expanded || isDesktop.matches) ? '' : 'hidden';
-  // the desktop nav is always expanded, so aria-expanded only applies to the mobile menu
+  document.body.style.overflowY = expanded && !isDesktop.matches ? 'hidden' : '';
   if (isDesktop.matches) nav.removeAttribute('aria-expanded');
-  else nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-  toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
-  button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
-
-  // enable menu collapse on escape keypress
-  if (!expanded || isDesktop.matches) {
-    // collapse menu on escape press
-    window.addEventListener('keydown', closeOnEscape);
-    // collapse menu on focus lost
-    nav.addEventListener('focusout', closeOnFocusLost);
-  } else {
-    window.removeEventListener('keydown', closeOnEscape);
-    nav.removeEventListener('focusout', closeOnFocusLost);
+  else nav.setAttribute('aria-expanded', String(expanded));
+  if (button) {
+    button.setAttribute('aria-expanded', String(expanded && !isDesktop.matches));
+    button.setAttribute('aria-label', expanded && !isDesktop.matches ? 'Close navigation' : 'Open navigation');
   }
+  toggleAllNavSections(navSections);
 }
 
 /**
@@ -95,6 +183,15 @@ export default async function decorate(block) {
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
   const fragment = await loadFragment(navPath);
+  if (!fragment) return;
+
+  const announcementBlock = fragment.querySelector(
+    '.announcement-bar, [data-block-name="announcement-bar"]',
+  );
+  const promoBar = announcementBlock ? createAnnouncementBar(announcementBlock) : null;
+  const announcementSection = announcementBlock?.closest('.announcement-bar-container');
+  if (announcementSection?.parentElement === fragment) announcementSection.remove();
+  else announcementBlock?.remove();
 
   // decorate nav DOM
   block.textContent = '';
@@ -109,10 +206,11 @@ export default async function decorate(block) {
   });
 
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
+  const brandLink = navBrand && navBrand.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
+    const buttonContainer = brandLink.closest('.button-container');
+    if (buttonContainer) buttonContainer.className = '';
   }
 
   const navSections = nav.querySelector('.nav-sections');
@@ -131,11 +229,8 @@ export default async function decorate(block) {
       navSection.prepend(button);
       button.addEventListener('click', () => {
         const expanded = button.getAttribute('aria-expanded') === 'true';
-        if (isDesktop.matches) {
-          button.focus();
-          toggleAllNavSections(navSections);
-        }
-        button.setAttribute('aria-expanded', !expanded);
+        toggleAllNavSections(navSections);
+        button.setAttribute('aria-expanded', String(!expanded));
       });
     });
   }
@@ -146,15 +241,109 @@ export default async function decorate(block) {
   hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
       <span class="nav-hamburger-icon"></span>
     </button>`;
-  hamburger.addEventListener('click', () => toggleMenu(nav, navSections));
   nav.prepend(hamburger);
-  nav.setAttribute('aria-expanded', 'false');
+  const hamburgerButton = hamburger.querySelector('button');
+  hamburgerButton.setAttribute('aria-expanded', 'false');
+  hamburgerButton.addEventListener('click', () => toggleMenu(nav, navSections));
+  window.addEventListener('keydown', closeOnEscape);
+  nav.addEventListener('focusout', closeOnFocusLost);
   // prevent mobile nav behavior on window resize
-  toggleMenu(nav, navSections, isDesktop.matches);
-  isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
+  toggleMenu(nav, navSections, false);
+  isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, false));
+
+  /* ======================================
+   LUXORA HEADER ICONS
+====================================== */
+
+  const navIcons = document.createElement('div');
+  navIcons.classList.add('nav-icons');
+
+  const searchForm = document.createElement('form');
+  searchForm.classList.add('nav-search');
+  searchForm.setAttribute('role', 'search');
+  searchForm.method = 'get';
+  searchForm.action = '/pages/category';
+
+  const searchInput = document.createElement('input');
+  searchInput.type = 'search';
+  searchInput.name = 'q';
+  searchInput.placeholder = 'Search for products';
+  searchInput.setAttribute('aria-label', 'Search products');
+
+  const searchButton = document.createElement('button');
+  searchButton.type = 'submit';
+  searchButton.setAttribute('aria-label', 'Search');
+
+  const searchImg = document.createElement('img');
+  searchImg.src = '/icons/search-icon.webp';
+  searchImg.alt = '';
+  searchButton.append(searchImg);
+  searchForm.append(searchInput, searchButton);
+  navSections.after(searchForm);
+
+  /* Profile */
+
+  const profileLink = document.createElement('a');
+  profileLink.href = '/pages/account';
+  profileLink.classList.add('nav-icon', 'profile-icon');
+  profileLink.setAttribute('aria-label', 'Profile');
+
+  const profileImg = document.createElement('img');
+  profileImg.src = '/icons/profile-icon.webp';
+  profileImg.alt = '';
+
+  profileLink.append(profileImg);
+
+  /* Cart */
+
+  const cartLink = document.createElement('a');
+  cartLink.href = '/pages/cart';
+  cartLink.classList.add('nav-icon', 'cart-icon');
+  cartLink.setAttribute('aria-label', 'Cart');
+
+  const cartImg = document.createElement('img');
+  cartImg.src = '/icons/cart-icon.png';
+  cartImg.alt = '';
+
+  const cartCount = document.createElement('span');
+  cartCount.classList.add('cart-count');
+  cartCount.hidden = true;
+  cartCount.setAttribute('aria-live', 'polite');
+
+  cartLink.append(cartImg, cartCount);
+  const refreshCartCount = () => {
+    try {
+      updateCartCount(cartLink, cartCount);
+    } catch (error) {
+      console.error('Unable to update cart count', error);
+    }
+  };
+  refreshCartCount();
+  window.addEventListener('thilothi-store-updated', refreshCartCount);
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) refreshCartCount();
+  });
+
+  /* Append Icons */
+
+  navIcons.append(
+    profileLink,
+    cartLink,
+  );
+
+  let navTools = nav.querySelector('.nav-tools');
+  if (!navTools) {
+    navTools = document.createElement('div');
+    navTools.classList.add('nav-tools');
+    nav.append(navTools);
+  }
+  const navToolsContent = navTools.querySelector('.default-content-wrapper') || navTools;
+  navToolsContent.append(navIcons);
 
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
-  block.append(navWrapper);
+
+  if (promoBar) block.replaceChildren(promoBar, navWrapper);
+  else block.replaceChildren(navWrapper);
 }

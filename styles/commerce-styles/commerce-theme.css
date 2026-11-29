@@ -1,0 +1,556 @@
+/* ==================================================
+   LUXORA GLOBAL STYLES
+   Depends on tokens.css
+   ================================================== */
+
+/* ==================================================
+   RESET
+   ================================================== */
+
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+  background: var(--color-off-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ==================================================
+   LAYOUT
+   ================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: 40px;
+}
+
+.container-lg {
+  max-width: var(--container-lg);
+  margin-inline: auto;
+}
+
+.container-md {
+  max-width: var(--container-md);
+  margin-inline: auto;
+}
+
+.container-sm {
+  max-width: var(--container-sm);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-96);
+}
+
+.section-sm {
+  padding-block: var(--space-64);
+}
+
+.section-lg {
+  padding-block: var(--space-120);
+}
+
+/* ==================================================
+   TYPOGRAPHY
+   ================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-heading);
+  font-family: var(--font-heading);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-semibold);
+}
+
+h1 {
+  font-size: var(--fs-h1);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+h4 {
+  font-size: var(--fs-h4);
+}
+
+h5 {
+  font-size: var(--fs-h5);
+}
+
+h6 {
+  font-size: var(--fs-h6);
+}
+
+.display-xl {
+  font-size: var(--fs-display-xl);
+  line-height: var(--lh-display);
+}
+
+.display-lg {
+  font-size: var(--fs-display-lg);
+  line-height: var(--lh-display);
+}
+
+.display-md {
+  font-size: var(--fs-display-md);
+  line-height: var(--lh-display);
+}
+
+p {
+  color: var(--text-body);
+  margin-bottom: var(--space-16);
+}
+
+.text-small {
+  font-size: var(--fs-small);
+}
+
+.text-caption {
+  font-size: var(--fs-caption);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* ==================================================
+   BUTTONS
+   ================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 52px;
+
+  padding-inline: var(--space-32);
+
+  border-radius: var(--radius-md);
+
+  font-size: var(--fs-body);
+
+  font-weight: var(--fw-semibold);
+
+  transition: var(--transition-normal);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+.btn-secondary:hover {
+  opacity: .9;
+}
+
+.btn-outline {
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ==================================================
+   FORMS
+   ================================================== */
+
+.input,
+input,
+textarea,
+select {
+  width: 100%;
+
+  padding: 14px 16px;
+
+  border: 1px solid var(--border-color);
+
+  border-radius: var(--radius-sm);
+
+  background: var(--color-white);
+
+  font-size: var(--fs-body);
+
+  transition: var(--transition-fast);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: var(--fw-medium);
+}
+
+.form-group {
+  margin-bottom: var(--space-24);
+}
+
+/* ==================================================
+   CARD
+   ================================================== */
+
+.card {
+  background: var(--color-white);
+
+  border-radius: var(--radius-lg);
+
+  overflow: hidden;
+
+  box-shadow: var(--shadow-sm);
+}
+
+.card-hover {
+  transition: var(--transition-normal);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==================================================
+   BADGES
+   ================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 10px;
+
+  border-radius: var(--radius-full);
+
+  font-size: var(--fs-caption);
+
+  font-weight: var(--fw-semibold);
+}
+
+.badge-success {
+  background: rgba(62,124,73,.15);
+  color: var(--success);
+}
+
+.badge-sale {
+  background: rgba(180,35,24,.15);
+  color: var(--danger);
+}
+
+.badge-new {
+  background: rgba(37,99,235,.15);
+  color: var(--info);
+}
+
+/* ==================================================
+   FLEX UTILITIES
+   ================================================== */
+
+.flex {
+  display: flex;
+}
+
+.inline-flex {
+  display: inline-flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.gap-8 {
+  gap: var(--space-8);
+}
+
+.gap-16 {
+  gap: var(--space-16);
+}
+
+.gap-24 {
+  gap: var(--space-24);
+}
+
+.gap-32 {
+  gap: var(--space-32);
+}
+
+/* ==================================================
+   GRID UTILITIES
+   ================================================== */
+
+.grid {
+  display: grid;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 24px;
+}
+
+/* ==================================================
+   SPACING UTILITIES
+   ================================================== */
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.mt-24 {
+  margin-top: 24px;
+}
+
+.mt-32 {
+  margin-top: 32px;
+}
+
+.mb-16 {
+  margin-bottom: 16px;
+}
+
+.mb-24 {
+  margin-bottom: 24px;
+}
+
+.mb-32 {
+  margin-bottom: 32px;
+}
+
+.py-64 {
+  padding-block: 64px;
+}
+
+.py-96 {
+  padding-block: 96px;
+}
+
+/* ==================================================
+   VISIBILITY
+   ================================================== */
+
+.hidden {
+  display: none;
+}
+
+.show-mobile {
+  display: none;
+}
+
+.hide-mobile {
+  display: block;
+}
+
+/* ==================================================
+   IMAGE UTILITIES
+   ================================================== */
+
+.object-cover {
+  object-fit: cover;
+}
+
+.object-contain {
+  object-fit: contain;
+}
+
+.aspect-product {
+  aspect-ratio: 4 / 5;
+}
+
+.aspect-banner {
+  aspect-ratio: 16 / 7;
+}
+
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+
+  .container {
+    padding-inline: 24px;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .section {
+    padding-block: 72px;
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+  .container {
+    padding-inline: 16px;
+  }
+
+  .section {
+    padding-block: 48px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .show-mobile {
+    display: block;
+  }
+
+  .hide-mobile {
+    display: none;
+  }
+
+  .flex-mobile-column {
+    flex-direction: column;
+  }
+
+}

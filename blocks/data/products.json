@@ -1,0 +1,824 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Royal Silk Banarasi Saree",
+      "description": "Exquisite handwoven silk saree with intricate zari work, perfect for weddings, traditional ceremonies, and festive celebrations.",
+      "categories": "women",
+      "price": 189.99,
+      "discountPercentage": 15.0,
+      "rating": 4.85,
+      "stock": 42,
+      "tags": ["women", "saree", "ethnic", "silk"],
+      "brand": "Heritage Weaves",
+      "size": "Free Size",
+      "colors": ["Red", "Gold"],
+      "sku": "WOM-SAR-BAN-001",
+      "weight": 850,
+      "dimensions": { "width": 115.0, "height": 550.0, "depth": 0.5 },
+      "warrantyInformation": "No warranty applicable",
+      "shippingInformation": "Ships in 2-4 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Stunning quality and vibrant color!",
+          "date": "2026-01-15T10:20:00.000Z",
+          "reviewerName": "Aaradhya Sharma",
+          "reviewerEmail": "aaradhya.s@example.com"
+        }
+      ],
+      "returnPolicy": "7 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-11-10T08:30:00.000Z",
+        "updatedAt": "2026-02-14T12:00:00.000Z",
+        "barcode": "8901234567891",
+        "qrCode": "https://images.unsplash.com/photo-1610030469983-98e550d6193c"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 2,
+      "title": "Embroidered Bridal Lehenga Choli",
+      "description": "Heavy velvet lehenga featuring intricate thread, sequin, and mirror work with a matching blouse and net dupatta.",
+      "categories": "women",
+      "price": 349.50,
+      "discountPercentage": 12.0,
+      "rating": 4.92,
+      "stock": 15,
+      "tags": ["women", "lehenga", "bridal", "velvet"],
+      "brand": "Royal Couture",
+      "size": "S, M, L, XL",
+      "colors": ["Red", "Gold"],
+      "sku": "WOM-LEH-ROY-002",
+      "weight": 2200,
+      "dimensions": { "width": 80.0, "height": 110.0, "depth": 10.0 },
+      "warrantyInformation": "No warranty",
+      "shippingInformation": "Ships in 5-7 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Looks even better in real life!",
+          "date": "2026-02-01T14:15:22.000Z",
+          "reviewerName": "Priya Verma",
+          "reviewerEmail": "priya.v@example.com"
+        }
+      ],
+      "returnPolicy": "14 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-12-01T09:00:00.000Z",
+        "updatedAt": "2026-03-01T10:00:00.000Z",
+        "barcode": "8901234567892",
+        "qrCode": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 3,
+      "title": "Floral Summer Wrap Dress",
+      "description": "Lightweight breathable cotton wrap dress featuring a bohemian floral pattern and a flattering V-neck cut.",
+      "categories": "women",
+      "price": 49.99,
+      "discountPercentage": 10.0,
+      "rating": 4.40,
+      "stock": 80,
+      "tags": ["women", "dress", "casual", "summer"],
+      "brand": "Bloom & Style",
+      "size": "XS, S, M, L, XL",
+      "colors": ["Red", "Green", "Multicolor"],
+      "sku": "WOM-DRS-SUM-003",
+      "weight": 350,
+      "dimensions": { "width": 40.0, "height": 90.0, "depth": 2.0 },
+      "warrantyInformation": "30 days stitching guarantee",
+      "shippingInformation": "Ships in 2-3 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Very comfortable and light.",
+          "date": "2026-02-10T11:00:00.000Z",
+          "reviewerName": "Sarah Jenkins",
+          "reviewerEmail": "sarah.j@example.com"
+        }
+      ],
+      "returnPolicy": "30 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2026-01-10T10:00:00.000Z",
+        "updatedAt": "2026-03-05T09:00:00.000Z",
+        "barcode": "8901234567893",
+        "qrCode": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 4,
+      "title": "Men's Tailored Slim Fit Suit",
+      "description": "Classic 2-piece notch lapel suit crafted from premium Italian wool blend fabric, ideal for formal and corporate events.",
+      "categories": "men",
+      "price": 279.0,
+      "discountPercentage": 20.0,
+      "rating": 4.78,
+      "stock": 30,
+      "tags": ["men", "suits", "formal", "blazers"],
+      "brand": "Savile Tailors",
+      "size": "S, M, L, XL",
+      "colors": ["Navy", "Black"],
+      "sku": "MEN-SUT-SLM-004",
+      "weight": 1400,
+      "dimensions": { "width": 50.0, "height": 100.0, "depth": 5.0 },
+      "warrantyInformation": "1 year alteration support",
+      "shippingInformation": "Ships in 3-5 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Perfect fit straight out of the package.",
+          "date": "2026-01-20T16:30:00.000Z",
+          "reviewerName": "David Miller",
+          "reviewerEmail": "david.m@example.com"
+        }
+      ],
+      "returnPolicy": "14 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-10-15T12:00:00.000Z",
+        "updatedAt": "2026-02-28T14:10:00.000Z",
+        "barcode": "8901234567894",
+        "qrCode": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 5,
+      "title": "Men's Casual Linen Button-Down Shirt",
+      "description": "Breathable pure linen shirt with spread collar and long sleeves. Styled for semi-formal or weekend coastal wear.",
+      "categories": "men",
+      "price": 39.99,
+      "discountPercentage": 5.0,
+      "rating": 4.50,
+      "stock": 110,
+      "tags": ["men", "shirts", "casual", "linen"],
+      "brand": "Urban Edge",
+      "size": "S, M, L, XL",
+      "colors": ["White", "Blue"],
+      "sku": "MEN-SHR-LIN-005",
+      "weight": 280,
+      "dimensions": { "width": 35.0, "height": 75.0, "depth": 1.0 },
+      "warrantyInformation": "No warranty",
+      "shippingInformation": "Ships in 1-3 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Great shirt for warm weather.",
+          "date": "2026-03-02T08:45:00.000Z",
+          "reviewerName": "Ethan Hunt",
+          "reviewerEmail": "ethan.h@example.com"
+        }
+      ],
+      "returnPolicy": "30 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2026-01-05T09:30:00.000Z",
+        "updatedAt": "2026-03-10T11:20:00.000Z",
+        "barcode": "8901234567895",
+        "qrCode": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 6,
+      "title": "Men's Classic Textured Blazer",
+      "description": "Sharp single-breasted blazer with patch pockets and double back vents. Ideal smart-casual essential.",
+      "categories": "men",
+      "price": 119.50,
+      "discountPercentage": 18.0,
+      "rating": 4.65,
+      "stock": 45,
+      "tags": ["men", "blazers", "jackets", "smart-casual"],
+      "brand": "Oak & Anchor",
+      "size": "S, M, L, XL",
+      "colors": ["Navy", "Black"],
+      "sku": "MEN-BLZ-TXT-006",
+      "weight": 950,
+      "dimensions": { "width": 45.0, "height": 85.0, "depth": 4.0 },
+      "warrantyInformation": "6 months warranty",
+      "shippingInformation": "Ships in 2-4 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Very high build quality and fabric texture.",
+          "date": "2026-02-18T13:00:00.000Z",
+          "reviewerName": "Michael Scott",
+          "reviewerEmail": "michael.s@example.com"
+        }
+      ],
+      "returnPolicy": "14 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-11-20T11:00:00.000Z",
+        "updatedAt": "2026-02-25T15:45:00.000Z",
+        "barcode": "8901234567896",
+        "qrCode": "https://images.unsplash.com/photo-1507679799987-c73779587ccf"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 7,
+      "title": "Diamond Solitaire Pendant Necklace",
+      "description": "Elegant 18k white gold chain adorned with a brilliant round cut laboratory-grown solitaire diamond.",
+      "categories": "jewellery",
+      "price": 299.99,
+      "discountPercentage": 8.0,
+      "rating": 4.95,
+      "stock": 20,
+      "tags": ["jewellery", "necklace", "diamond", "gold"],
+      "brand": "Lumina Gems",
+      "size": "One Size",
+      "colors": ["White", "Gold"],
+      "sku": "JWL-NCK-SOL-007",
+      "weight": 15,
+      "dimensions": { "width": 2.0, "height": 45.0, "depth": 0.5 },
+      "warrantyInformation": "Lifetime warranty on metal and gem authenticity",
+      "shippingInformation": "Insured delivery in 2 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Sparkles brightly! She loved the gift.",
+          "date": "2026-02-14T09:12:00.000Z",
+          "reviewerName": "Alexander Wright",
+          "reviewerEmail": "alex.w@example.com"
+        }
+      ],
+      "returnPolicy": "30 days full refund",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-09-01T10:00:00.000Z",
+        "updatedAt": "2026-03-08T12:00:00.000Z",
+        "barcode": "8901234567897",
+        "qrCode": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 8,
+      "title": "Kundan Choker & Earring Set",
+      "description": "Traditional Kundan choked necklace crafted with pearls and precious gemstone highlights, complete with drop earrings.",
+      "categories": "jewellery",
+      "price": 159.0,
+      "discountPercentage": 10.0,
+      "rating": 4.88,
+      "stock": 25,
+      "tags": ["jewellery", "necklace", "earings", "kundan"],
+      "brand": "Sovereign Jewels",
+      "size": "One Size",
+      "colors": ["Gold", "Green"],
+      "sku": "JWL-SET-KUN-008",
+      "weight": 250,
+      "dimensions": { "width": 15.0, "height": 20.0, "depth": 3.0 },
+      "warrantyInformation": "1 year plating warranty",
+      "shippingInformation": "Ships in 3-5 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Perfect match for my wedding lehenga!",
+          "date": "2026-01-28T17:00:00.000Z",
+          "reviewerName": "Ananya Rao",
+          "reviewerEmail": "ananya.r@example.com"
+        }
+      ],
+      "returnPolicy": "7 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-12-15T08:00:00.000Z",
+        "updatedAt": "2026-02-20T10:00:00.000Z",
+        "barcode": "8901234567898",
+        "qrCode": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 9,
+      "title": "22k Gold-Plated Designer Bangle Set",
+      "description": "Set of 6 intricate brass bangles with 22k gold plating and embossed traditional art designs.",
+      "categories": "jewellery",
+      "price": 65.0,
+      "discountPercentage": 15.0,
+      "rating": 4.60,
+      "stock": 60,
+      "tags": ["jewellery", "bangle", "ethnic", "gold"],
+      "brand": "Sovereign Jewels",
+      "size": "2.4, 2.6, 2.8",
+      "colors": ["Gold"],
+      "sku": "JWL-BNG-GLD-009",
+      "weight": 180,
+      "dimensions": { "width": 7.0, "height": 7.0, "depth": 5.0 },
+      "warrantyInformation": "6 months color finish warranty",
+      "shippingInformation": "Ships in 2-3 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Good weight and shine.",
+          "date": "2026-02-05T12:30:00.000Z",
+          "reviewerName": "Sunita Patel",
+          "reviewerEmail": "sunita.p@example.com"
+        }
+      ],
+      "returnPolicy": "14 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2026-01-01T09:00:00.000Z",
+        "updatedAt": "2026-03-02T13:15:00.000Z",
+        "barcode": "8901234567899",
+        "qrCode": "https://images.unsplash.com/photo-1611591475143-be232935f45a"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1611591475143-be232935f45a?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1611591475143-be232935f45a?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 10,
+      "title": "Crystal Drop Hoop Earrings",
+      "description": "Sterling silver hoop earrings studded with micro-pave zirconia and dangling pear-cut crystal charms.",
+      "categories": "jewellery",
+      "price": 45.0,
+      "discountPercentage": 5.0,
+      "rating": 4.70,
+      "stock": 95,
+      "tags": ["jewellery", "earings", "silver", "crystal"],
+      "brand": "Lumina Gems",
+      "size": "One Size",
+      "colors": ["Silver"],
+      "sku": "JWL-EAR-CRP-010",
+      "weight": 25,
+      "dimensions": { "width": 1.5, "height": 4.0, "depth": 0.5 },
+      "warrantyInformation": "1 year warranty",
+      "shippingInformation": "Ships in 1-2 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Lightweight and hypoallergenic!",
+          "date": "2026-02-22T19:00:00.000Z",
+          "reviewerName": "Claire Redfield",
+          "reviewerEmail": "claire.r@example.com"
+        }
+      ],
+      "returnPolicy": "30 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-11-05T14:00:00.000Z",
+        "updatedAt": "2026-03-04T16:00:00.000Z",
+        "barcode": "8901234567900",
+        "qrCode": "https://images.unsplash.com/photo-1630019852942-f89202989a59"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 11,
+      "title": "Genuine Leather Structured Tote Handbag",
+      "description": "Premium full-grain leather handbag with dual shoulder straps, zipped main compartment, and internal organizer pockets.",
+      "categories": "accessories",
+      "price": 135.0,
+      "discountPercentage": 10.0,
+      "rating": 4.80,
+      "stock": 50,
+      "tags": ["accessories", "handbags", "leather", "tote"],
+      "brand": "Maison Leather",
+      "size": "One Size",
+      "colors": ["Brown", "Tan"],
+      "sku": "ACC-BAG-TOT-011",
+      "weight": 750,
+      "dimensions": { "width": 38.0, "height": 28.0, "depth": 14.0 },
+      "warrantyInformation": "2 years leather hardware warranty",
+      "shippingInformation": "Ships in 2-3 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Spacious enough for a laptop and daily essentials.",
+          "date": "2026-01-30T10:15:00.000Z",
+          "reviewerName": "Jessica Taylor",
+          "reviewerEmail": "jessica.t@example.com"
+        }
+      ],
+      "returnPolicy": "30 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-10-20T08:00:00.000Z",
+        "updatedAt": "2026-02-15T09:30:00.000Z",
+        "barcode": "8901234567901",
+        "qrCode": "https://images.unsplash.com/photo-1584917865442-de89df76afd3"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 12,
+      "title": "Quilted Crossbody Mini Handbag",
+      "description": "Chic quilted faux-leather crossbody bag featuring a golden chain strap and magnetic flap closure.",
+      "categories": "accessories",
+      "price": 55.0,
+      "discountPercentage": 12.0,
+      "rating": 4.45,
+      "stock": 75,
+      "tags": ["accessories", "handbags", "crossbody", "mini"],
+      "brand": "Maison Leather",
+      "size": "One Size",
+      "colors": ["Black", "Beige"],
+      "sku": "ACC-BAG-CRS-012",
+      "weight": 420,
+      "dimensions": { "width": 22.0, "height": 15.0, "depth": 7.0 },
+      "warrantyInformation": "1 year warranty",
+      "shippingInformation": "Ships in 2 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Super cute for evening outings.",
+          "date": "2026-02-12T14:40:00.000Z",
+          "reviewerName": "Emily Watson",
+          "reviewerEmail": "emily.w@example.com"
+        }
+      ],
+      "returnPolicy": "14 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-12-10T12:00:00.000Z",
+        "updatedAt": "2026-03-01T15:00:00.000Z",
+        "barcode": "8901234567902",
+        "qrCode": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 13,
+      "title": "Classic Oxford Leather Dress Shoes",
+      "description": "Handcrafted men's Oxford shoes in polished dark brown leather with cushioned insoles and durable Goodyear welt construction.",
+      "categories": "accessories",
+      "price": 149.99,
+      "discountPercentage": 15.0,
+      "rating": 4.82,
+      "stock": 35,
+      "tags": ["accessories", "shoes", "men", "formal"],
+      "brand": "Vanguard Footwear",
+      "size": "US 7-12",
+      "colors": ["Brown", "Black"],
+      "sku": "ACC-SHO-OXF-013",
+      "weight": 1100,
+      "dimensions": { "width": 20.0, "height": 12.0, "depth": 33.0 },
+      "warrantyInformation": "1 year sole warranty",
+      "shippingInformation": "Ships in 3-4 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Extremely comfortable after breaking them in.",
+          "date": "2026-02-04T11:20:00.000Z",
+          "reviewerName": "Robert Brown",
+          "reviewerEmail": "robert.b@example.com"
+        }
+      ],
+      "returnPolicy": "30 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-11-01T10:00:00.000Z",
+        "updatedAt": "2026-02-28T16:20:00.000Z",
+        "barcode": "8901234567903",
+        "qrCode": "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 14,
+      "title": "Women's Stiletto Pump Heels",
+      "description": "Sleek 3.5-inch pointy-toe stiletto pumps in nude patent finish designed for evening parties and formal occasions.",
+      "categories": "accessories",
+      "price": 89.0,
+      "discountPercentage": 10.0,
+      "rating": 4.60,
+      "stock": 40,
+      "tags": ["accessories", "shoes", "women", "heels"],
+      "brand": "Vanguard Footwear",
+      "size": "US 5-10",
+      "colors": ["Nude", "Black"],
+      "sku": "ACC-SHO-PMP-014",
+      "weight": 650,
+      "dimensions": { "width": 18.0, "height": 15.0, "depth": 28.0 },
+      "warrantyInformation": "6 months warranty",
+      "shippingInformation": "Ships in 2-3 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Elegant look and very sturdy heel.",
+          "date": "2026-01-18T15:10:00.000Z",
+          "reviewerName": "Olivia Green",
+          "reviewerEmail": "olivia.g@example.com"
+        }
+      ],
+      "returnPolicy": "14 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-10-30T13:00:00.000Z",
+        "updatedAt": "2026-03-03T10:00:00.000Z",
+        "barcode": "8901234567904",
+        "qrCode": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 15,
+      "title": "Minimalist Leather Strap Chronograph Watch",
+      "description": "Stainless steel case wristwatch featuring sub-dials, date display, and an authentic tan leather quick-release strap.",
+      "categories": "accessories",
+      "price": 169.0,
+      "discountPercentage": 20.0,
+      "rating": 4.87,
+      "stock": 55,
+      "tags": ["accessories", "watch", "men", "leather"],
+      "brand": "Chronos Labs",
+      "size": "One Size",
+      "colors": ["Brown", "Black"],
+      "sku": "ACC-WTC-CHR-015",
+      "weight": 140,
+      "dimensions": { "width": 4.2, "height": 25.0, "depth": 1.1 },
+      "warrantyInformation": "2 years movement warranty",
+      "shippingInformation": "Ships in 1-3 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Timeless design and reliable timekeeping.",
+          "date": "2026-02-11T09:00:00.000Z",
+          "reviewerName": "James Anderson",
+          "reviewerEmail": "james.a@example.com"
+        }
+      ],
+      "returnPolicy": "30 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-09-15T07:30:00.000Z",
+        "updatedAt": "2026-02-27T18:00:00.000Z",
+        "barcode": "8901234567905",
+        "qrCode": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 16,
+      "title": "Men's Slim Fit Casual Denim Shirt",
+      "description": "Washed indigo cotton denim shirt with double chest button pockets and curved hem for an effortless weekend style.",
+      "categories": "men",
+      "price": 44.99,
+      "discountPercentage": 10.0,
+      "rating": 4.52,
+      "stock": 65,
+      "tags": ["men", "shirts", "denim", "casual"],
+      "brand": "Urban Edge",
+      "size": "S, M, L, XL",
+      "colors": ["Blue"],
+      "sku": "MEN-SHR-DNM-016",
+      "weight": 480,
+      "dimensions": { "width": 38.0, "height": 78.0, "depth": 1.5 },
+      "warrantyInformation": "No warranty",
+      "shippingInformation": "Ships in 2-4 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Fabric is durable and fits great.",
+          "date": "2026-02-08T13:45:00.000Z",
+          "reviewerName": "Daniel Craig",
+          "reviewerEmail": "daniel.c@example.com"
+        }
+      ],
+      "returnPolicy": "30 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-11-28T10:00:00.000Z",
+        "updatedAt": "2026-03-01T12:30:00.000Z",
+        "barcode": "8901234567906",
+        "qrCode": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 17,
+      "title": "Women's Evening Satin Slip Dress",
+      "description": "Floor-length cowl neck satin dress with adjustable spaghetti straps and a subtle side slit.",
+      "categories": "women",
+      "price": 79.99,
+      "discountPercentage": 15.0,
+      "rating": 4.75,
+      "stock": 38,
+      "tags": ["women", "dress", "satin", "evening"],
+      "brand": "Bloom & Style",
+      "size": "XS, S, M, L, XL",
+      "colors": ["Black", "Burgundy"],
+      "sku": "WOM-DRS-SAT-017",
+      "weight": 310,
+      "dimensions": { "width": 35.0, "height": 130.0, "depth": 1.0 },
+      "warrantyInformation": "No warranty",
+      "shippingInformation": "Ships in 2-3 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Drapes gorgeously!",
+          "date": "2026-02-19T20:10:00.000Z",
+          "reviewerName": "Chloe Bennet",
+          "reviewerEmail": "chloe.b@example.com"
+        }
+      ],
+      "returnPolicy": "14 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-12-05T14:30:00.000Z",
+        "updatedAt": "2026-03-05T11:00:00.000Z",
+        "barcode": "8901234567907",
+        "qrCode": "https://images.unsplash.com/photo-1595777457583-95e059d581b8"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 18,
+      "title": "Men's Urban Streetwear Leather Sneakers",
+      "description": "Low-top white and tan leather sneakers with padded collars, breathable lining, and rubber cupsoles.",
+      "categories": "accessories",
+      "price": 95.0,
+      "discountPercentage": 8.0,
+      "rating": 4.68,
+      "stock": 85,
+      "tags": ["accessories", "shoes", "men", "sneakers"],
+      "brand": "Vanguard Footwear",
+      "size": "US 7-12",
+      "colors": ["White", "Tan"],
+      "sku": "ACC-SHO-SNK-018",
+      "weight": 890,
+      "dimensions": { "width": 22.0, "height": 14.0, "depth": 32.0 },
+      "warrantyInformation": "6 months manufacturing defect cover",
+      "shippingInformation": "Ships in 1-3 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Super stylish and goes with almost any outfit.",
+          "date": "2026-02-24T18:30:00.000Z",
+          "reviewerName": "Marcus Vance",
+          "reviewerEmail": "marcus.v@example.com"
+        }
+      ],
+      "returnPolicy": "30 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2026-01-02T11:00:00.000Z",
+        "updatedAt": "2026-03-08T14:20:00.000Z",
+        "barcode": "8901234567908",
+        "qrCode": "https://images.unsplash.com/photo-1560769629-975ec94e6a86"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 19,
+      "title": "Silver Oxidized Tribal Choker Necklace",
+      "description": "Handcrafted German silver oxidized choker with intricate tribal motifs and small coin tassels.",
+      "categories": "jewellery",
+      "price": 38.5,
+      "discountPercentage": 10.0,
+      "rating": 4.58,
+      "stock": 70,
+      "tags": ["jewellery", "necklace", "silver", "ethnic"],
+      "brand": "Sovereign Jewels",
+      "size": "One Size",
+      "colors": ["Silver"],
+      "sku": "JWL-NCK-OXI-019",
+      "weight": 110,
+      "dimensions": { "width": 12.0, "height": 18.0, "depth": 1.0 },
+      "warrantyInformation": "No warranty",
+      "shippingInformation": "Ships in 2-4 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 4,
+          "comment": "Looks great with fusion outfits.",
+          "date": "2026-02-15T08:15:00.000Z",
+          "reviewerName": "Kavya Menon",
+          "reviewerEmail": "kavya.m@example.com"
+        }
+      ],
+      "returnPolicy": "14 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-11-12T09:00:00.000Z",
+        "updatedAt": "2026-02-26T10:30:00.000Z",
+        "barcode": "8901234567909",
+        "qrCode": "https://images.unsplash.com/photo-1611591475143-be232935f45a"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1611591475143-be232935f45a?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1611591475143-be232935f45a?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": 20,
+      "title": "Men's Double-Breasted Wool Blazer",
+      "description": "Navy blue double-breasted wool blazer accented with peak lapels and golden naval crest buttons.",
+      "categories": "men",
+      "price": 185.0,
+      "discountPercentage": 15.0,
+      "rating": 4.90,
+      "stock": 28,
+      "tags": ["men", "blazers", "formal", "suits"],
+      "brand": "Savile Tailors",
+      "size": "S, M, L, XL",
+      "colors": ["Navy"],
+      "sku": "MEN-BLZ-DBL-020",
+      "weight": 1250,
+      "dimensions": { "width": 48.0, "height": 90.0, "depth": 5.0 },
+      "warrantyInformation": "1 year stitching warranty",
+      "shippingInformation": "Ships in 3-5 business days",
+      "availabilityStatus": "In Stock",
+      "reviews": [
+        {
+          "rating": 5,
+          "comment": "Luxurious feel and extremely sharp tailored cut.",
+          "date": "2026-02-20T14:10:00.000Z",
+          "reviewerName": "Christopher Nolan",
+          "reviewerEmail": "chris.n@example.com"
+        }
+      ],
+      "returnPolicy": "14 days return policy",
+      "minimumOrderQuantity": 1,
+      "meta": {
+        "createdAt": "2025-10-01T10:00:00.000Z",
+        "updatedAt": "2026-03-01T09:00:00.000Z",
+        "barcode": "8901234567910",
+        "qrCode": "https://images.unsplash.com/photo-1507679799987-c73779587ccf"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=400&q=80"
+    }
+  ]
+}

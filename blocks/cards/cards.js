@@ -1,6 +1,12 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 
 export default function decorate(block) {
+  const section = block.closest('.section');
+  if (section?.querySelector('#shop-our-collection')) {
+    section.classList.add('shop-collection-section');
+    block.classList.add('arched-cards');
+  }
+
   /* change to ul, li */
   const ul = document.createElement('ul');
   [...block.children].forEach((row) => {
