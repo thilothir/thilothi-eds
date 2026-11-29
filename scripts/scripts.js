@@ -12,6 +12,78 @@ import {
   buildBlock,
 } from './aem.js';
 
+function preloadCategoryProcession() {
+  const categoryPath = window.location.pathname.replace(/\/+$/, '');
+  if (categoryPath !== '/pages/category') return;
+
+  const widths = [480, 800, 1254];
+  const imageSrcset = widths
+    .map((width) => `${new URL(`../blocks/carousel/category-procession-${width}.webp`, import.meta.url).href} ${width}w`)
+    .join(', ');
+  const preload = document.createElement('link');
+  preload.rel = 'preload';
+  preload.as = 'image';
+  preload.href = new URL('../blocks/carousel/category-procession-1254.webp', import.meta.url).href;
+  preload.type = 'image/webp';
+  preload.setAttribute('imagesrcset', imageSrcset);
+  preload.setAttribute('imagesizes', '100vw');
+  preload.fetchPriority = 'high';
+  document.head.append(preload);
+}
+
+function createResponsiveImageSrcset(src, widths) {
+  const baseUrl = new URL(src, window.location.href);
+  return widths.map((width) => {
+    const candidateUrl = new URL(baseUrl);
+    candidateUrl.searchParams.set('width', String(width));
+    return `${candidateUrl.href} ${width}w`;
+  }).join(', ');
+}
+
+function preloadCategoryHero() {
+  const categoryPath = window.location.pathname.replace(/\/+$/, '');
+  if (categoryPath !== '/pages/category') return;
+
+  const image = document.querySelector('main picture img');
+  const picture = image?.closest('picture');
+  if (!image || !picture) return;
+
+  const source = [...picture.querySelectorAll('source[srcset]')]
+    .find((candidate) => !candidate.media || window.matchMedia(candidate.media).matches);
+  if (!source) return;
+
+  const src = source.getAttribute('srcset').trim().split(/\s+/)[0];
+  const widths = source.media
+    ? [640, 960, 1200, 1600, 2000]
+    : [320, 400, 480, 640, 750];
+  const sourceSrcset = createResponsiveImageSrcset(src, widths);
+  source.srcset = sourceSrcset;
+  source.sizes = '100vw';
+
+  image.srcset = createResponsiveImageSrcset(
+    image.getAttribute('src'),
+    [320, 400, 480, 640, 750, 1200, 1600, 2000],
+  );
+  image.sizes = '100vw';
+
+  const preload = document.createElement('link');
+  preload.rel = 'preload';
+  preload.as = 'image';
+  preload.href = new URL(src, window.location.href).href;
+  preload.type = source.type;
+  preload.setAttribute('imagesrcset', sourceSrcset);
+  preload.setAttribute('imagesizes', '100vw');
+  if (source.media) preload.media = source.media;
+  preload.fetchPriority = 'high';
+  document.head.append(preload);
+
+  image.loading = 'eager';
+  image.fetchPriority = 'high';
+}
+
+preloadCategoryHero();
+preloadCategoryProcession();
+
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
     createHTML: (s) => s, // avoid stack overflow

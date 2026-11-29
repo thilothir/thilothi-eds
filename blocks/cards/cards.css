@@ -25,3 +25,114 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+
+.section.shop-collection-section {
+  padding: 64px clamp(24px, 2.8vw, 44px) 80px;
+  background-color: var(--color-off-white);
+}
+
+.section.shop-collection-section > .default-content-wrapper h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cards.arched-cards {
+  width: 100%;
+}
+
+.cards.arched-cards > ul {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3.4vw, 52px);
+  max-width: 1480px;
+  margin-inline: auto;
+}
+
+.cards.arched-cards > ul > li {
+  position: relative;
+  aspect-ratio: 0.84;
+  overflow: hidden;
+  border: 0;
+  padding: 6px;
+  background: #f5d9d3;
+  border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+}
+
+.cards.arched-cards .cards-card-image {
+  position: absolute;
+  inset: 6px;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.cards.arched-cards .cards-card-image picture {
+  width: 100%;
+  height: 100%;
+}
+
+.cards.arched-cards > ul > li img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.cards.arched-cards > ul > li:hover img,
+.cards.arched-cards > ul > li:focus-within img {
+  transform: scale(1.04);
+}
+
+.cards.arched-cards .cards-card-body {
+  position: absolute;
+  z-index: 1;
+  right: 6px;
+  bottom: 6px;
+  left: 6px;
+  margin: 0;
+  padding: 64px 8px 24px;
+  background: linear-gradient(180deg, transparent, rgb(28 9 8 / 78%));
+  text-align: center;
+}
+
+.cards.arched-cards .cards-card-body p {
+  margin: 0;
+}
+
+.cards.arched-cards .cards-card-body a {
+  display: block;
+  color: var(--color-white);
+  font-size: clamp(1rem, 3vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+  text-transform: uppercase;
+}
+
+@media (width <= 800px) {
+  .section.shop-collection-section {
+    padding: 40px 20px 56px;
+  }
+
+  .cards.arched-cards > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+}
+
+@media (width <= 480px) {
+  .section.shop-collection-section {
+    padding: 32px 16px 40px;
+  }
+
+  .cards.arched-cards > ul {
+    gap: 16px;
+  }
+
+  .cards.arched-cards .cards-card-body {
+    padding: 48px 4px 16px;
+  }
+}

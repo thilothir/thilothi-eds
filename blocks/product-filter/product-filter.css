@@ -1,0 +1,260 @@
+.product-filter .filter-panel {
+  background-color: var(--color-off-white);
+  padding: 20px;
+  font-family: var(--font-body);
+  color: var(--text-body);
+}
+
+.product-filter .filter-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 16px;
+  color: var(--text-heading);
+  font-family: var(--font-heading);
+}
+
+.product-filter .filter-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.product-filter .filter-group {
+  border-bottom: 1px solid var(--color-beige);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+.product-filter .filter-group:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.product-filter summary {
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: var(--text-heading);
+}
+
+.product-filter summary::after {
+  content: '⌄';
+  font-size: 1rem;
+  color: var(--color-secondary);
+  transition: transform 0.2s ease;
+}
+
+.product-filter details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.product-filter .filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-filter .filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.product-filter .filter-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+  border: 1px solid var(--color-beige);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.product-filter .filter-swatches {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.product-filter .color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgb(0 0 0 / 12%);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product-filter .color-swatch.selected {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-primary);
+}
+
+.product-filter .filter-group.price-range-group {
+  border: 0;
+  border-radius: 12px;
+  margin: 0;
+  padding: 16px;
+  background-color: var(--color-off-white);
+}
+
+.product-filter .price-range-title {
+  margin: 0 0 12px;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.product-filter .price-range-value {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.product-filter .price-range-average {
+  margin: 0 0 16px;
+  color: var(--text-body);
+  font-size: 0.65rem;
+}
+
+.product-filter .price-range-slider {
+  position: relative;
+  height: 24px;
+  touch-action: pan-y;
+
+  --range-start: 0%;
+  --range-end: 100%;
+}
+
+.product-filter .price-range-track,
+.product-filter .price-range-selection {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.product-filter .price-range-track {
+  right: 0;
+  left: 0;
+  border-radius: 2px;
+  background-color: var(--color-beige);
+}
+
+.product-filter .price-range-selection {
+  left: var(--range-start);
+  right: calc(100% - var(--range-end));
+  background-color: var(--color-primary);
+}
+
+.product-filter .price-range-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.product-filter .price-range-input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: transparent;
+}
+
+.product-filter .price-range-input::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -9px;
+  appearance: none;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  background-color: var(--color-white);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.product-filter .price-range-input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.product-filter .price-range-input::-moz-range-track {
+  height: 2px;
+  background: transparent;
+}
+
+.product-filter .price-range-input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  background-color: var(--color-white);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.product-filter .price-range-input:focus-visible::-webkit-slider-thumb,
+.product-filter .price-range-input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--color-cream);
+}
+
+@media (width <= 600px) {
+  .product-filter .filter-panel {
+    padding: 18px 16px;
+  }
+
+  .product-filter .filter-heading {
+    margin-bottom: 14px;
+    font-size: 1.1rem;
+  }
+
+  .product-filter .filter-card {
+    padding: 6px 14px 14px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgb(48 25 21 / 5%);
+  }
+
+  .product-filter .filter-group {
+    margin-bottom: 0;
+    padding: 12px 0;
+  }
+
+  .product-filter summary {
+    min-height: 36px;
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .product-filter .filter-options,
+  .product-filter .filter-swatches {
+    padding: 12px 0 2px;
+  }
+
+  .product-filter .filter-checkbox {
+    min-height: 32px;
+  }
+
+  .product-filter .filter-group.price-range-group {
+    margin-top: 6px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+}
