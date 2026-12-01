@@ -1,4 +1,6 @@
-import { readCollection, updateStore } from '../../scripts/store.js';
+import {
+  readCollection, readProfile, updateStore, validateProfile,
+} from '../../scripts/store.js';
 
 const inrFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -159,7 +161,7 @@ function createConfirmationDialog() {
   };
 }
 
-function createShippingForm() {
+function createShippingForm(profile) {
   const section = createElement('section', 'checkout-shipping');
   section.append(createElement('h1', 'checkout-section-title', 'Shipping Information'));
 
@@ -170,33 +172,33 @@ function createShippingForm() {
       name: 'name',
       type: 'text',
       autocomplete: 'name',
-      placeholder: 'Ava Morgan',
+      value: profile.name || '',
     },
     {
       label: 'Email Address',
       name: 'email',
       type: 'email',
       autocomplete: 'email',
-      placeholder: 'ava.morgan@example.com',
+      value: profile.email || '',
     },
     {
       label: 'Phone Number',
       name: 'phone',
       type: 'tel',
       autocomplete: 'tel',
-      placeholder: '+91 98765 43210',
+      value: profile.phone || '',
     },
     {
       label: 'Address',
       name: 'address',
       type: 'text',
       autocomplete: 'street-address',
-      placeholder: '123 Fashion Street',
+      value: profile.address?.street || '',
     },
   ];
 
   fields.forEach(({
-    label, name, type, autocomplete, placeholder,
+    label, name, type, autocomplete, value,
   }) => {
     const field = createElement('div', `checkout-field checkout-field-${name}`);
     const inputId = `checkout-${name}`;
@@ -209,7 +211,7 @@ function createShippingForm() {
     input.name = name;
     input.type = type;
     input.autocomplete = autocomplete;
-    input.placeholder = placeholder;
+    input.value = value;
     input.required = true;
     field.append(labelElement, input);
     form.append(field);
@@ -220,24 +222,24 @@ function createShippingForm() {
       label: 'City',
       name: 'city',
       autocomplete: 'address-level2',
-      placeholder: 'Bangalore',
+      value: profile.address?.city || '',
     },
     {
       label: 'State',
       name: 'state',
       autocomplete: 'address-level1',
-      placeholder: 'Karnataka',
+      value: profile.address?.state || '',
     },
     {
       label: 'ZIP Code',
       name: 'zip',
       autocomplete: 'postal-code',
-      placeholder: '560001',
+      value: profile.address?.zip || '',
     },
   ];
   const location = createElement('div', 'checkout-location-fields');
   locationFields.forEach(({
-    label, name, autocomplete, placeholder,
+    label, name, autocomplete, value,
   }) => {
     const field = createElement('div', 'checkout-field');
     const inputId = `checkout-${name}`;
@@ -250,7 +252,7 @@ function createShippingForm() {
     input.name = name;
     input.type = 'text';
     input.autocomplete = autocomplete;
-    input.placeholder = placeholder;
+    input.value = value;
     input.required = true;
     field.append(labelElement, input);
     location.append(field);
@@ -261,6 +263,7 @@ function createShippingForm() {
   const saveAddress = createElement('input', 'checkout-save-address-input');
   saveAddress.type = 'checkbox';
   saveAddress.name = 'save-address';
+  saveAddress.checked = Boolean(profile.address?.street);
   saveAddressLabel.append(
     saveAddress,
     createElement('span', '', 'Save this address for future orders'),
@@ -304,12 +307,37 @@ function createShippingForm() {
         updateStore((collections) => {
           const cart = collections.find((collection) => collection.type === 'cart');
           const orders = collections.find((collection) => collection.type === 'orders');
-          if (!cart || !orders || !cart.items.length) {
+          const profileCollection = collections.find((collection) => collection.type === 'profile');
+          if (!cart || !orders || !profileCollection || !cart.items.length) {
             throw new Error('Cart is empty or order storage is unavailable');
+          }
+          if (profileCollection.items.length > 1) {
+            throw new Error('Saved profile contains multiple users');
+          }
+
+          const savedProfile = profileCollection.items[0] || {};
+          if (!savedProfile || typeof savedProfile !== 'object' || Array.isArray(savedProfile)) {
+            throw new Error('Saved profile is invalid');
           }
 
           const items = cart.items.map((item) => ({ ...item }));
           const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+          profileCollection.items = [validateProfile({
+            ...savedProfile,
+            name: String(formData.get('name') || '').trim(),
+            email: String(formData.get('email') || '').trim(),
+            phone: String(formData.get('phone') || '').trim(),
+            ...(saveAddress.checked
+              ? {
+                address: {
+                  street: String(formData.get('address') || '').trim(),
+                  city: String(formData.get('city') || '').trim(),
+                  state: String(formData.get('state') || '').trim(),
+                  zip: String(formData.get('zip') || '').trim(),
+                },
+              }
+              : {}),
+          })];
           orders.items.unshift({
             orderId: `#LUX${Date.now()}`,
             createdAt: new Date().toISOString(),
@@ -405,6 +433,7 @@ export default function decorate(block) {
       return;
     }
 
+    const profile = readProfile();
     const content = createElement('div', 'checkout-content');
     const progress = createElement('ol', 'checkout-progress');
     progress.setAttribute('aria-label', 'Checkout progress');
@@ -415,7 +444,7 @@ export default function decorate(block) {
     );
 
     const layout = createElement('div', 'checkout-layout');
-    layout.append(createShippingForm(), createOrderSummary(cartItems));
+    layout.append(createShippingForm(profile), createOrderSummary(cartItems));
     content.append(progress, layout);
     block.replaceChildren(content);
   } catch (error) {

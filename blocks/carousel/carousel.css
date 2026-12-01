@@ -172,7 +172,8 @@
 
 .carousel .carousel-slide.carousel-slide-content-after-image {
   aspect-ratio: auto;
-  justify-content: flex-start;
+
+  /* justify-content: flex-start; */
 }
 
 .carousel .carousel-slide.carousel-slide-content-after-image .carousel-slide-image {

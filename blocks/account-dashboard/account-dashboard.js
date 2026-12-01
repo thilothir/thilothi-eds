@@ -1,4 +1,8 @@
-import { readCollection } from '../../scripts/store.js';
+import {
+  readCollection,
+  readProfile,
+  updateProfile,
+} from '../../scripts/store.js';
 
 const inrFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -22,9 +26,45 @@ function formatOrderDate(value) {
   }).format(date);
 }
 
+function validateOrders(orders) {
+  if (!Array.isArray(orders)) {
+    throw new Error('Order history must be an array');
+  }
+
+  orders.forEach((order) => {
+    if (
+      !order
+      || typeof order.orderId !== 'string'
+      || !Array.isArray(order.items)
+      || !order.items.every((item) => (
+        item
+        && Number.isFinite(item.price)
+        && Number.isInteger(item.quantity)
+        && item.quantity > 0
+      ))
+      || !Number.isFinite(order.total)
+      || Number.isNaN(Date.parse(order.createdAt))
+    ) {
+      throw new Error('Order history contains an invalid order');
+    }
+  });
+
+  return orders;
+}
+
+function getAddressState(profile) {
+  return {
+    line1: profile.address?.street || '',
+    line2: [
+      profile.address?.city,
+      profile.address?.state,
+      profile.address?.zip,
+    ].filter(Boolean).join(', '),
+  };
+}
+
 export default function decorate(block) {
   const config = {};
-  let avatarPicture = null;
 
   // Helper to create elements cleanly without innerHTML
   const el = (tag, className, text) => {
@@ -48,11 +88,15 @@ export default function decorate(block) {
     const paths = {
       orders: [
         ['path', { d: 'M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z' }],
-        ['line', { x1: '3', y1: '6', x2: '21', y2: '6' }],
+        ['line', {
+          x1: '3', y1: '6', x2: '21', y2: '6',
+        }],
         ['path', { d: 'M16 10a4 4 0 0 1-8 0' }],
       ],
       addresses: [
-        ['rect', { x: '3', y: '5', width: '18', height: '14', rx: '2' }],
+        ['rect', {
+          x: '3', y: '5', width: '18', height: '14', rx: '2',
+        }],
         ['polyline', { points: '3 7 12 13 21 7' }],
       ],
       wishlist: [
@@ -60,7 +104,9 @@ export default function decorate(block) {
       ],
       signout: [
         ['path', { d: 'M18.36 6.64a9 9 0 1 1-12.73 0' }],
-        ['line', { x1: '12', y1: '2', x2: '12', y2: '12' }],
+        ['line', {
+          x1: '12', y1: '2', x2: '12', y2: '12',
+        }],
       ],
       pin: [
         ['path', { d: 'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z' }],
@@ -85,46 +131,18 @@ export default function decorate(block) {
     const valCell = cells[1];
     if (!key || !valCell) return;
 
-    if (key === 'user') {
-      avatarPicture = valCell.querySelector('picture, img');
-      const [name = 'Ava Mergan', email = 'ava.morgan@example.com'] = valCell.textContent
-        .split('|')
-        .map((s) => s.trim());
-      config.user = { name, email };
-    } else if (key === 'avatar') {
-      avatarPicture = valCell.querySelector('picture, img');
-    } else {
-      config[key] = valCell.textContent.trim();
-    }
+    if (key !== 'user' && key !== 'avatar') config[key] = valCell.textContent.trim();
   });
-
-  if (!avatarPicture) {
-    avatarPicture = block.querySelector('picture, img');
-  }
 
   // 2. Dashboard State
   let savedOrders;
   let savedWishlist;
+  let savedProfile;
   try {
     savedOrders = readCollection('orders');
     savedWishlist = readCollection('wishlist');
-    savedOrders.forEach((order) => {
-      if (
-        !order
-        || typeof order.orderId !== 'string'
-        || !Array.isArray(order.items)
-        || !order.items.every((item) => (
-          item
-          && Number.isFinite(item.price)
-          && Number.isInteger(item.quantity)
-          && item.quantity > 0
-        ))
-        || !Number.isFinite(order.total)
-        || Number.isNaN(Date.parse(order.createdAt))
-      ) {
-        throw new Error('Order history contains an invalid order');
-      }
-    });
+    savedProfile = readProfile();
+    validateOrders(savedOrders);
     savedWishlist.forEach((item) => {
       if (!item || item.productId === undefined) {
         throw new Error('Wishlist contains an invalid item');
@@ -139,59 +157,34 @@ export default function decorate(block) {
   const orders = savedOrders.sort(
     (first, second) => Date.parse(second.createdAt) - Date.parse(first.createdAt),
   );
-  const latestShippingAddress = orders.find((order) => order.shippingAddress?.address)
-    ?.shippingAddress;
   const state = {
     orders,
-    address: latestShippingAddress
-      ? {
-        line1: latestShippingAddress.address,
-        line2: [
-          latestShippingAddress.city,
-          latestShippingAddress.state,
-          latestShippingAddress.zip,
-        ].filter(Boolean).join(', '),
-      }
-      : {
-        line1: '123 Fashion Street,',
-        line2: 'Bangalore, Karnataka 560001',
-      },
+    profile: savedProfile,
+    address: getAddressState(savedProfile),
     wishlist: savedWishlist,
   };
 
   // 3. Build Main Grid & Left Sidebar
   const grid = el('div', 'account-grid');
   const sidebar = el('aside', 'account-sidebar');
-  const profile = el('div', 'account-profile');
+  const profileCard = el('div', 'account-profile');
   const avatarSlot = el('div', 'account-avatar');
-  const userName = config.user?.name || 'Ava Mergan';
-  const avatarFallback = () => el(
-    'span',
-    'avatar-fallback',
-    userName.trim().charAt(0).toUpperCase(),
-  );
-  const avatarImage = avatarPicture?.matches('img')
-    ? avatarPicture
-    : avatarPicture?.querySelector('img');
-
-  if (avatarImage) {
-    avatarImage.alt = avatarImage.alt || `${userName} profile photo`;
-    avatarImage.addEventListener('error', () => {
-      avatarSlot.replaceChildren(avatarFallback());
-    }, { once: true });
-    avatarSlot.append(avatarPicture);
-    if (avatarImage.complete && avatarImage.naturalWidth === 0) {
-      avatarSlot.replaceChildren(avatarFallback());
-    }
-  } else {
-    avatarSlot.append(avatarFallback());
-  }
-
-  profile.append(
-    avatarSlot,
-    el('h2', 'account-name', userName),
-    el('p', 'account-email', config.user?.email || 'ava.morgan@example.com'),
-  );
+  const avatarInitial = el('span', 'avatar-fallback');
+  const accountName = el('h2', 'account-name');
+  const accountEmail = el('p', 'account-email');
+  const accountPhone = el('p', 'account-phone');
+  const renderProfile = () => {
+    const userName = state.profile.name || '';
+    avatarInitial.textContent = userName.trim().charAt(0).toUpperCase() || '?';
+    accountName.textContent = userName || 'Account';
+    accountEmail.textContent = state.profile.email || '';
+    accountEmail.hidden = !state.profile.email;
+    accountPhone.textContent = state.profile.phone || '';
+    accountPhone.hidden = !state.profile.phone;
+  };
+  avatarSlot.append(avatarInitial);
+  profileCard.append(avatarSlot, accountName, accountEmail, accountPhone);
+  renderProfile();
 
   const nav = el('nav', 'account-nav');
   nav.setAttribute('aria-label', 'Account navigation');
@@ -212,7 +205,7 @@ export default function decorate(block) {
     nav.append(btn);
   });
 
-  sidebar.append(profile, nav);
+  sidebar.append(profileCard, nav);
 
   // 4. Build Right Content Panels
   const content = el('div', 'account-content');
@@ -278,9 +271,13 @@ export default function decorate(block) {
     orderDialog.showModal();
   };
 
-  if (!state.orders.length) {
-    orderList.append(el('p', 'order-empty-state', 'No recent orders yet.'));
-  } else {
+  const renderOrders = () => {
+    orderList.replaceChildren();
+    if (!state.orders.length) {
+      orderList.append(el('p', 'order-empty-state', 'No recent orders yet.'));
+      return;
+    }
+
     state.orders.slice(0, 3).forEach((order) => {
       const row = el('div', 'order-row');
       const firstProduct = order.items[0];
@@ -305,7 +302,8 @@ export default function decorate(block) {
       row.append(img, meta, el('div', 'order-price', formatCurrency(order.total)), badge, viewButton);
       orderList.append(row);
     });
-  }
+  };
+  renderOrders();
 
   ordersCard.append(ordersHeader, orderList);
 
@@ -355,6 +353,22 @@ export default function decorate(block) {
   grid.append(sidebar, content);
   block.replaceChildren(grid, orderDialog);
 
+  const refreshOrders = () => {
+    if (!block.isConnected) return;
+
+    try {
+      state.orders = validateOrders(readCollection('orders')).sort(
+        (first, second) => Date.parse(second.createdAt) - Date.parse(first.createdAt),
+      );
+      renderOrders();
+    } catch (error) {
+      console.error('Unable to refresh account orders', error);
+      orderList.replaceChildren(
+        el('p', 'account-data-error', 'Unable to load your order history.'),
+      );
+    }
+  };
+
   // 5. Render & Inline-Edit Address via querySelector
   const renderAddress = (isEditing = false) => {
     const box = block.querySelector('.address-box');
@@ -386,9 +400,31 @@ export default function decorate(block) {
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        state.address.line1 = form.querySelector('input[name="line1"]').value.trim();
-        state.address.line2 = form.querySelector('input[name="line2"]').value.trim();
-        renderAddress(false);
+        const line1 = form.querySelector('input[name="line1"]').value.trim();
+        const line2 = form.querySelector('input[name="line2"]').value.trim();
+        const [city = '', addressState = '', zip = ''] = line2
+          .split(',')
+          .map((part) => part.trim());
+
+        try {
+          state.profile = updateProfile({
+            address: {
+              street: line1,
+              city,
+              state: addressState,
+              zip,
+            },
+          });
+          state.address = getAddressState(state.profile);
+          renderAddress(false);
+        } catch (error) {
+          console.error('Unable to save account address', error);
+          let errorMessage = form.querySelector('.account-data-error');
+          if (!errorMessage) {
+            errorMessage = el('p', 'account-data-error', 'Unable to save your address.');
+            form.append(errorMessage);
+          }
+        }
       });
 
       cancelBtn.addEventListener('click', () => renderAddress(false));
@@ -399,7 +435,12 @@ export default function decorate(block) {
       pinWrap.append(createSvgIcon('pin'));
 
       const textWrap = el('div', 'address-text');
-      textWrap.append(el('div', '', state.address.line1), el('div', '', state.address.line2));
+      if (state.address.line1 || state.address.line2) {
+        if (state.address.line1) textWrap.append(el('div', '', state.address.line1));
+        if (state.address.line2) textWrap.append(el('div', '', state.address.line2));
+      } else {
+        textWrap.append(el('div', '', 'No saved address.'));
+      }
 
       const editBtn = el('button', 'edit-btn', 'Edit');
       editBtn.type = 'button';
@@ -412,10 +453,45 @@ export default function decorate(block) {
 
   renderAddress(false);
 
+  const refreshProfile = () => {
+    if (!block.isConnected) return;
+
+    try {
+      const nextProfile = readProfile();
+      const profileChanged = JSON.stringify(nextProfile) !== JSON.stringify(state.profile);
+      const addressChanged = JSON.stringify(nextProfile.address || {})
+        !== JSON.stringify(state.profile.address || {});
+      state.profile = nextProfile;
+      if (profileChanged) renderProfile();
+      if (addressChanged) {
+        state.address = getAddressState(nextProfile);
+        renderAddress(false);
+      }
+    } catch (error) {
+      console.error('Unable to refresh account profile', error);
+      state.profile = {};
+      state.address = { line1: '', line2: '' };
+      renderProfile();
+      block.querySelector('.address-box').replaceChildren(
+        el('p', 'account-data-error', 'Unable to load saved profile details.'),
+      );
+    }
+  };
+  const refreshAccount = () => {
+    refreshOrders();
+    refreshProfile();
+  };
+  window.addEventListener('thilothi-store-updated', refreshAccount);
+  window.addEventListener('storage', refreshAccount);
+  window.addEventListener('focus', refreshAccount);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshAccount();
+  });
+
   // 6. Attach Sidebar Tab Events via querySelectorAll
   block.querySelectorAll('.account-nav-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const tab = btn.dataset.tab;
+      const { tab } = btn.dataset;
       if (tab === 'sign out') {
         window.location.href = '/login';
         return;

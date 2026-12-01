@@ -4,7 +4,6 @@
    ========================================== */
 
 :root {
-
   /* ==========================================
      BRAND COLORS
      ========================================== */
@@ -12,7 +11,6 @@
   --color-primary: #6B0F1A;
   --color-primary-dark: #4E0911;
   --color-primary-light: #8E1B2C;
-
   --color-secondary: #B88A44;
   --color-secondary-light: #D5B178;
 
@@ -20,16 +18,11 @@
      NEUTRALS
      ========================================== */
 
-  --color-white: #FFFFFF;
-
+  --color-white: #FFF;
   --color-off-white: #FAF7F2;
-
   --color-cream: #F5EFE7;
-
   --color-beige: #EAE0D5;
-
   --color-light-gray: #F4F4F4;
-
   --color-gray-100: #EFEFEF;
   --color-gray-200: #E4DDD6;
   --color-gray-300: #D1CAC0;
@@ -41,7 +34,7 @@
   --text-heading: #2A1F1B;
   --text-body: #5B4C46;
   --text-muted: #84746D;
-  --text-light: #FFFFFF;
+  --text-light: #FFF;
 
   /* ==========================================
      BORDERS
@@ -65,7 +58,6 @@
   --font-heading:
     "Cormorant Garamond",
     serif;
-
   --font-body:
     "Inter",
     sans-serif;
@@ -157,16 +149,13 @@
      ========================================== */
 
   --shadow-sm:
-      0 2px 8px rgba(0, 0, 0, 0.06);
-
+      0 2px 8px rgb(0 0 0 / 6%);
   --shadow-md:
-      0 6px 16px rgba(0, 0, 0, 0.08);
-
+      0 6px 16px rgb(0 0 0 / 8%);
   --shadow-lg:
-      0 12px 32px rgba(0, 0, 0, 0.12);
-
+      0 12px 32px rgb(0 0 0 / 12%);
   --shadow-xl:
-      0 20px 48px rgba(0, 0, 0, 0.15);
+      0 20px 48px rgb(0 0 0 / 15%);
 
   /* ==========================================
      CONTAINER
@@ -219,14 +208,11 @@
    RESPONSIVE TOKENS
    ========================================== */
 
-@media (max-width: 1023px) {
-
+@media (width <= 1023px) {
   :root {
-
     --fs-display-xl: 64px;
     --fs-display-lg: 56px;
     --fs-display-md: 48px;
-
     --fs-h1: 44px;
     --fs-h2: 36px;
     --fs-h3: 30px;
@@ -236,21 +222,17 @@
 
 }
 
-@media (max-width: 767px) {
-
+@media (width <= 767px) {
   :root {
-
     --fs-display-xl: 48px;
     --fs-display-lg: 40px;
     --fs-display-md: 36px;
-
     --fs-h1: 32px;
     --fs-h2: 28px;
     --fs-h3: 24px;
     --fs-h4: 22px;
     --fs-h5: 20px;
     --fs-h6: 18px;
-
     --fs-body-xl: 18px;
     --fs-body-lg: 16px;
     --fs-body: 15px;

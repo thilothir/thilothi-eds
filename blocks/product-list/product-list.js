@@ -25,16 +25,11 @@ function createButton(label, className) {
 }
 
 function getProductImage(product) {
-  const imageValues = [
-    product.thumbnail,
-    product.image,
-    ...(Array.isArray(product.images) ? product.images : []),
-  ];
-  const image = imageValues.find((value) => typeof value === 'string'
-    && value.trim()
-    && !/^\d+$/.test(value.trim()));
-
-  return image || '';
+  return (
+    product.image
+    || product.thumbnail
+    || ''
+  );
 }
 
 function formatPrice(value) {
@@ -50,15 +45,17 @@ function formatPrice(value) {
 }
 
 function getPriceAmount(value) {
+  if (value === null || value === undefined || String(value).trim() === '') return null;
+
   const amount = typeof value === 'number'
     ? value
-    : Number(String(value || '').replace(/[^\d.-]/g, ''));
+    : Number(String(value).replace(/[^\d.-]/g, ''));
 
   return Number.isFinite(amount) ? amount : null;
 }
 
 function getProductId(product) {
-  const productId = product.id ?? product.ID ?? product.productId;
+  const productId = product.id ?? product.ID ?? product.productId ?? product.path;
   return productId === undefined || productId === null ? '' : String(productId);
 }
 
@@ -187,9 +184,8 @@ function readWishlistIds() {
 
 function getProducts(json) {
   let products = [];
-  if (Array.isArray(json.products)) {
-    products = json.products;
-  } else if (Array.isArray(json.data)) {
+
+  if (Array.isArray(json.data)) {
     products = json.data;
   } else if (Array.isArray(json)) {
     products = json;
@@ -197,10 +193,25 @@ function getProducts(json) {
 
   return products
     .filter((product) => product && typeof product === 'object')
-    .map((product) => (
-      product.product && typeof product.product === 'object'
-        ? { ...product, ...product.product }
-        : product
+    .map((product, index) => ({
+      id: product.id || product.productId || product.path || String(index + 1),
+      path: product.path || '',
+      title: product.title || '',
+      description: product.description || '',
+      image: product.image || '',
+      category: product.category || '',
+      price: product.price || '',
+      rating: product.rating || '',
+      availability: product.availability || '',
+      size: product.size || '',
+      colors: product.colors || '',
+      ...product,
+    }))
+    .filter((product) => (
+      typeof product.path === 'string'
+      && product.path.startsWith('/')
+      && !product.path.startsWith('//')
+      && getPriceAmount(product.price) !== null
     ));
 }
 
@@ -376,6 +387,8 @@ function matchesProductSearch(product, query) {
     product.colors,
     product.colour,
     product.colours,
+    product.path,
+    product.availability,
   ]
     .flat(Infinity)
     .filter((value) => typeof value === 'string' || typeof value === 'number')
@@ -418,7 +431,8 @@ function createProductItem(product, wishlistIds) {
   const productId = getProductId(product);
   const link = document.createElement('a');
   link.className = 'product-list-link';
-  link.href = `/pages/product?id=${encodeURIComponent(productId)}`;
+  const productPath = typeof product.path === 'string' ? product.path.trim() : '';
+  link.href = productPath;
   link.setAttribute('aria-label', `View ${titleText}`);
 
   const imageSource = getProductImage(product);
@@ -445,6 +459,7 @@ function createProductItem(product, wishlistIds) {
     || product.stitching
     || product.badge
     || product.availabilityStatus
+    || product.availability
     || '';
   if (badgeText) {
     const badge = document.createElement('span');
@@ -549,11 +564,8 @@ export default async function decorate(block) {
     window.location.pathname,
     window.location.search,
   );
-  const sourceLink = block.querySelector('a');
 
-  const jsonPath = sourceLink
-    ? new URL(sourceLink.href).pathname
-    : new URL('../data/products.json', import.meta.url).pathname;
+  const jsonPath = '/query-index.json';
 
   block.textContent = '';
 
