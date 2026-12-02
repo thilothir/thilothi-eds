@@ -45,7 +45,7 @@ main .section.account-page:empty {
   border: 1px solid #ede4d8;
   border-radius: 12px;
   padding: 28px 0 14px;
-  box-shadow: 0 2px 10px rgba(44, 34, 30, 0.04);
+  box-shadow: 0 2px 10px rgb(44 34 30 / 4%);
 }
 
 .account-dashboard .account-profile {
@@ -155,7 +155,7 @@ main .section.account-page:empty {
   border: 1px solid #ede4d8;
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 2px 10px rgba(44, 34, 30, 0.04);
+  box-shadow: 0 2px 10px rgb(44 34 30 / 4%);
 }
 
 .account-dashboard .card-header {
@@ -428,7 +428,7 @@ main .section.account-page:empty {
   cursor: pointer;
 }
 
-@media (max-width: 900px) {
+@media (width <= 900px) {
   .account-dashboard .account-grid {
     grid-template-columns: 1fr;
   }

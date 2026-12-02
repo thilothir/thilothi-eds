@@ -111,9 +111,9 @@ ol {
   margin-inline: auto;
 }
 
-.section {
+/* .section {
   padding-block: var(--space-96);
-}
+} */
 
 .section-sm {
   padding-block: var(--space-64);
@@ -215,17 +215,11 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   min-height: 52px;
-
   padding-inline: var(--space-32);
-
   border-radius: var(--radius-md);
-
   font-size: var(--fs-body);
-
   font-weight: var(--fw-semibold);
-
   transition: var(--transition-normal);
 }
 
@@ -270,17 +264,11 @@ input,
 textarea,
 select {
   width: 100%;
-
   padding: 14px 16px;
-
   border: 1px solid var(--border-color);
-
   border-radius: var(--radius-sm);
-
   background: var(--color-white);
-
   font-size: var(--fs-body);
-
   transition: var(--transition-fast);
 }
 
@@ -307,11 +295,8 @@ label {
 
 .card {
   background: var(--color-white);
-
   border-radius: var(--radius-lg);
-
   overflow: hidden;
-
   box-shadow: var(--shadow-sm);
 }
 
@@ -331,28 +316,24 @@ label {
 .badge {
   display: inline-flex;
   align-items: center;
-
   padding: 4px 10px;
-
   border-radius: var(--radius-full);
-
   font-size: var(--fs-caption);
-
   font-weight: var(--fw-semibold);
 }
 
 .badge-success {
-  background: rgba(62,124,73,.15);
+  background: rgb(62 124 73 / 15%);
   color: var(--success);
 }
 
 .badge-sale {
-  background: rgba(180,35,24,.15);
+  background: rgb(180 35 24 / 15%);
   color: var(--danger);
 }
 
 .badge-new {
-  background: rgba(37,99,235,.15);
+  background: rgb(37 99 235 / 15%);
   color: var(--info);
 }
 
@@ -520,8 +501,7 @@ label {
 
 /* Tablet */
 
-@media (max-width: 1023px) {
-
+@media (width <= 1023px) {
   .container {
     padding-inline: 24px;
   }
@@ -542,8 +522,7 @@ label {
 
 /* Mobile */
 
-@media (max-width: 767px) {
-
+@media (width <= 767px) {
   .container {
     padding-inline: 16px;
   }

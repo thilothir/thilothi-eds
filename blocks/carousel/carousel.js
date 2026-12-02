@@ -201,55 +201,6 @@ function createSlide(row, slideIndex, carouselId) {
   return slide;
 }
 
-function addCategoryProcession(block) {
-  const categoryPath = window.location.pathname.replace(/\/+$/, '');
-  const carouselSection = block.closest('.section');
-  if (categoryPath !== '/pages/category'
-    || !carouselSection
-    // || document.querySelector('.category-procession')
-  ) {
-    return;
-  }
-
-  const section = document.createElement('div');
-  section.className = 'section category-procession-container';
-  section.style.display = 'none';
-
-  // const procession = document.createElement('div');
-  // procession.className = 'category-procession';
-  // procession.setAttribute('role', 'img');
-  // procession.setAttribute('aria-label', 'Traditional wedding procession illustration');
-
-  // const track = document.createElement('div');
-  // track.className = 'category-procession-track';
-  // track.setAttribute('aria-hidden', 'true');
-
-  // const widths = [480, 800, 1254];
-  // for (let index = 0; index < 2; index += 1) {
-  //   const panel = document.createElement('div');
-  //   // panel.className = 'category-procession-panel';
-
-  //   const image = document.createElement('img');
-  //   image.src = new URL('./category-procession-1254.webp', import.meta.url).href;
-  //   image.srcset = widths
-  //     .map((width) => `${new URL(`./category-procession-${width}.webp`, import.meta.url).href} ${width}w`)
-  //     .join(', ');
-  //   image.sizes = '100vw';
-  //   image.width = 1254;
-  //   image.height = 454;
-  //   image.alt = '';
-  //   image.loading = index === 0 ? 'eager' : 'lazy';
-  //   image.fetchPriority = index === 0 ? 'high' : 'low';
-
-  //   panel.append(image);
-  //   track.append(panel);
-  // }
-
-  procession.append(track);
-  section.append(procession);
-  carouselSection.after(section);
-}
-
 let carouselId = 0;
 
 export default function decorate(block) {
@@ -349,8 +300,6 @@ export default function decorate(block) {
     loadSlideImages(firstSlide);
     updateActiveSlide(firstSlide);
   }
-
-  addCategoryProcession(block);
 
   if (!isSingleSlide && !isCategoryPage) {
     const autoplayId = window.setInterval(() => {

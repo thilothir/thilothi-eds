@@ -4,6 +4,11 @@ import { loadFragment } from '../fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
+const authoredIconAssets = {
+  'cart-icon': '/icons/cart-icon.png',
+  'profile-icon': '/icons/profile-icon.webp',
+  'search-icon': '/icons/search-icon.webp',
+};
 
 function getAnnouncementMessages(block) {
   const rows = [...block.children];
@@ -20,19 +25,21 @@ function getAnnouncementMessages(block) {
   }).filter(Boolean);
 
   if (messages.length) return messages;
-  const text = block.textContent.trim();
+  const { textContent } = block;
+  const text = textContent.trim();
   return text ? [text] : [];
 }
 
 function createAnnouncementBar(source) {
   const messages = getAnnouncementMessages(source);
   if (!messages.length) return null;
+  const [firstMessage] = messages;
 
   const promoBar = document.createElement('div');
   promoBar.className = 'header-promo-bar';
   const promoMessage = document.createElement('span');
   promoMessage.className = 'header-promo-message';
-  promoMessage.textContent = messages[0];
+  promoMessage.textContent = firstMessage;
   promoBar.append(promoMessage);
 
   if (messages.length < 2) return promoBar;
@@ -97,6 +104,38 @@ function updateCartCount(cartLink, cartCount) {
     ? 'Cart'
     : `Cart, ${count} ${count === 1 ? 'item' : 'items'}`;
   cartLink.setAttribute('aria-label', label);
+}
+
+function getAuthoredNavIcon(navTools, iconType) {
+  const iconLabels = {
+    cart: ['cart', 'bag'],
+    profile: ['profile', 'account', 'user'],
+    search: ['search', 'magnifying'],
+  };
+  const labels = iconLabels[iconType];
+  if (!labels) return '';
+
+  const image = [...navTools.querySelectorAll('img')].find((candidate) => {
+    const link = candidate.closest('a');
+    const descriptor = [
+      candidate.alt,
+      candidate.title,
+      candidate.className,
+      candidate.id,
+      candidate.dataset.icon,
+      candidate.dataset.iconName,
+      candidate.getAttribute('src'),
+      link?.title,
+      link?.className,
+      link?.getAttribute('href'),
+    ].filter(Boolean).join(' ').toLowerCase();
+    return labels.some((label) => descriptor.includes(label));
+  });
+  const asset = image
+    && Object.prototype.hasOwnProperty.call(authoredIconAssets, image.dataset.iconName)
+    && authoredIconAssets[image.dataset.iconName];
+  if (asset) return asset;
+  return image?.currentSrc || image?.src || '';
 }
 
 /**
@@ -251,6 +290,14 @@ export default async function decorate(block) {
   toggleMenu(nav, navSections, false);
   isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, false));
 
+  let navTools = nav.querySelector('.nav-tools');
+  if (!navTools) {
+    navTools = document.createElement('div');
+    navTools.classList.add('nav-tools');
+    nav.append(navTools);
+  }
+  const navToolsContent = navTools.querySelector('.default-content-wrapper') || navTools;
+
   /* ======================================
    LUXORA HEADER ICONS
 ====================================== */
@@ -267,6 +314,7 @@ export default async function decorate(block) {
   const searchInput = document.createElement('input');
   searchInput.type = 'search';
   searchInput.name = 'q';
+  searchInput.value = new URLSearchParams(window.location.search).get('q')?.trim() || '';
   searchInput.placeholder = 'Search for products';
   searchInput.setAttribute('aria-label', 'Search products');
 
@@ -275,7 +323,7 @@ export default async function decorate(block) {
   searchButton.setAttribute('aria-label', 'Search');
 
   const searchImg = document.createElement('img');
-  searchImg.src = '/icons/search-icon.webp';
+  searchImg.src = getAuthoredNavIcon(navToolsContent, 'search') || '/icons/search-icon.webp';
   searchImg.alt = '';
   searchButton.append(searchImg);
   searchForm.append(searchInput, searchButton);
@@ -289,7 +337,7 @@ export default async function decorate(block) {
   profileLink.setAttribute('aria-label', 'Profile');
 
   const profileImg = document.createElement('img');
-  profileImg.src = '/icons/profile-icon.webp';
+  profileImg.src = getAuthoredNavIcon(navToolsContent, 'profile') || '/icons/profile-icon.webp';
   profileImg.alt = '';
 
   profileLink.append(profileImg);
@@ -302,7 +350,7 @@ export default async function decorate(block) {
   cartLink.setAttribute('aria-label', 'Cart');
 
   const cartImg = document.createElement('img');
-  cartImg.src = '/icons/cart-icon.png';
+  cartImg.src = getAuthoredNavIcon(navToolsContent, 'cart') || '/icons/cart-icon.png';
   cartImg.alt = '';
 
   const cartCount = document.createElement('span');
@@ -331,14 +379,7 @@ export default async function decorate(block) {
     cartLink,
   );
 
-  let navTools = nav.querySelector('.nav-tools');
-  if (!navTools) {
-    navTools = document.createElement('div');
-    navTools.classList.add('nav-tools');
-    nav.append(navTools);
-  }
-  const navToolsContent = navTools.querySelector('.default-content-wrapper') || navTools;
-  navToolsContent.append(navIcons);
+  navToolsContent.replaceChildren(navIcons);
 
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
